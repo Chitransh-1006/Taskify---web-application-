@@ -1,0 +1,44 @@
+{% extends 'taskify/layout.html' %}
+
+{% block content %}
+<div class="dashboard-card">
+  <div class="card-header">
+    <h2>Your Task Report</h2>
+    <p>Here's your weekly progress</p>
+  </div>
+  
+  <div class="stats-container">
+    <div class="stat-box">
+      <div class="icon total">
+        <i class="fas fa-clipboard-list"></i>
+      </div>
+      <h3>{{ total_tasks }}</h3>
+      <p>Total Tasks</p>
+    </div>
+    
+    <div class="stat-box">
+      <div class="icon done">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3>{{ completed_tasks }}</h3>
+      <p>Completed</p>
+    </div>
+    
+    <div class="stat-box">
+      <div class="icon pending">
+        <i class="fas fa-spinner"></i>
+      </div>
+      <h3>{{ pending_tasks }}</h3>
+      <p>Pending</p>
+    </div>
+    
+    <div class="stat-box">
+      <div class="icon late">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+      <h3>{{ overdue_tasks }}</h3>
+      <p>Overdue</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

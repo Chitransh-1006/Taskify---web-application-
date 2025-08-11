@@ -1,0 +1,74 @@
+{% extends 'taskify/layout.html' %}
+{% load static %}
+
+{% block content %}
+<div class="task-container">
+    {% if tasks %}
+    {% for task in tasks %}
+    <div class="task-card">
+        <h3>{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+        <div class="task-meta">
+            <span class="priority-{{ task.priority }}">Priority: {{ task.get_priority_display }}</span>
+            <span>Category: {{ task.get_category_display }}</span>
+            <span>Due: {{ task.due_date }}</span>
+            <span class="status-toggle" data-task-id="{{ task.id }}">
+                Status: {{ task.completed|yesno:"Completed,Pending" }}
+            </span>
+        </div>
+
+        <div class="task-actions">
+            <form action="{% url 'toggle_complete' task.id %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button class="btn btn-complete toggle-status" data-task-id="{{ task.id }}">
+                    {{ task.completed|yesno:"Mark Pending,Mark Complete" }}
+                </button>
+            </form>
+            <form action="{% url 'edit_task' task.id %}" method="GET" class="inline-form">
+                <button type="submit" class="btn btn-edit">Edit</button>
+            </form>
+            <form action="{% url 'delete_task' task.id %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-delete">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="pagination">
+        <div class="step-links">
+            {% if tasks.has_previous %}
+            <form action="." method="GET" class="inline-form">
+                <input type="hidden" name="page" value="1">
+                <button type="submit" class="page-btn">&laquo; First</button>
+            </form>
+            <form action="." method="GET" class="inline-form">
+                <input type="hidden" name="page" value="{{ tasks.previous_page_number }}">
+                <button type="submit" class="page-btn">Previous</button>
+            </form>
+            {% endif %}
+
+            <span class="current">
+                Page {{ tasks.number }} of {{ tasks.paginator.num_pages }}
+            </span>
+
+            {% if tasks.has_next %}
+            <form action="." method="GET" class="inline-form">
+                <input type="hidden" name="page" value="{{ tasks.next_page_number }}">
+                <button type="submit" class="page-btn">Next</button>
+            </form>
+            <form action="." method="GET" class="inline-form">
+                <input type="hidden" name="page" value="{{ tasks.paginator.num_pages }}">
+                <button type="submit" class="page-btn">Last &raquo;</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+
+    {% else %}
+    <div class="no-tasks">
+        <p>No tasks found. <a href="{% url 'add_task' %}">Add your first task</a></p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
