@@ -10,6 +10,8 @@ from django.views.decorators.http import require_POST
 from datetime import date
 from django.contrib import messages
 from django.core.paginator import Paginator
+from django.db.models import Case, When, IntegerField
+
 def login_view(request):
     if request.user.is_authenticated:
         return redirect('index')
@@ -70,7 +72,14 @@ def register(request):
 
 @login_required
 def index(request):
-    tasks = Task.objects.filter(user=request.user).order_by("-priority","-due_date","-time")
+    tasks = Task.objects.filter(user=request.user).annotate(
+    priority_order=Case(
+        When(priority='high', then=3),
+        When(priority='medium', then=2),
+        When(priority='low', then=1),
+        output_field=IntegerField(),
+        )
+    ).order_by('-priority_order', 'due_date', 'time')
     paginator = Paginator(tasks,5)
     page_no = request.GET.get("page")
     tasks = paginator.get_page(page_no)
