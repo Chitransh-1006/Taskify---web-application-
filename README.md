@@ -65,14 +65,12 @@ Each of these features adds not only functionality but also depth, making Taskif
 
 How to Run:
 
-Running Taskify locally is straightforward:
-Clone the repository:  git clone https://github.com/yourusername/taskify.git
-                       cd taskify
-Install dependencies:  pip install -r requirements.txt
-Apply migrations:      python manage.py makemigrations
-                       python manage.py migrate
-Start the development server: python manage.py runserver
-Open in browser:       Visit http://127.0.0.1:8000/ to begin using Taskify.
+Clone the GitHub repository.
+Move into the project folder.
+Install all required dependencies from requirements.txt.
+Run database migrations.
+Start the development server.
+Open the project in your browser at http://127.0.0.1:8000/
 
 
 Final Note:
